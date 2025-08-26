@@ -1,10 +1,13 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\AdmitCardController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LatestJobController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\ProfileController;
-
+use App\Http\Controllers\ResultController;
 use App\Http\Controllers\RoleController;
 
 use App\Http\Controllers\UserController;
@@ -64,7 +67,45 @@ Route::middleware('auth')->group(function () {
     Route::post('/user/permissions/{user}', [UserController::class, 'assignPermissionToUser'])->name('user.assign-permission');
 
 
+    Route::controller(CategoryController::class)->name('categories.')->prefix('categories')->group(function(){
+        Route::get('/','index')->name('index');
+        Route::get('create','create')->name('create');
+        Route::post('store','store')->name('store');
+        Route::get('edit/{category}','edit')->name('edit');
+        Route::post('update/{category}','update')->name('update');
+        Route::delete('destroy/{category}','destroy')->name('destroy');
 
+    });
+
+    Route::controller(LatestJobController::class)->name('latest_jobs.')->prefix('latest_jobs')->group(function(){
+        Route::get('/','index')->name('index');
+        Route::get('create','create')->name('create');
+        Route::post('store','store')->name('store');
+        Route::get('edit/{job}','edit')->name('edit');
+        Route::post('update/{job}','update')->name('update');
+        Route::delete('destroy/{job}','destroy')->name('destroy');
+
+    });
+
+
+    Route::controller(ResultController::class)->name('results.')->prefix('results')->group(function(){
+        Route::get('/','index')->name('index');
+        Route::get('create','create')->name('create');
+        Route::post('store','store')->name('store');
+        Route::get('edit/{result}','edit')->name('edit');
+        Route::post('update/{result}','update')->name('update');
+        Route::delete('destroy/{result}','destroy')->name('destroy');
+
+    });
+
+    Route::controller(AdmitCardController::class)->name('admit_cards.')->prefix('admit_cards')->group(function(){
+        Route::get('/','index')->name('index');
+        Route::get('create','create')->name('create');
+        Route::post('store','store')->name('store');
+        Route::get('edit/{admitCard}','edit')->name('edit');
+        Route::post('update/{admitCard}','update')->name('update');
+        Route::delete('destroy/{admitCard}','destroy')->name('destroy');
+    });
 
 
 

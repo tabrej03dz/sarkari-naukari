@@ -53,6 +53,23 @@
 
                         </div>
                     </div>
+                    <x-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.*')">
+                        <i class="fas fa-tachometer-alt mr-1"></i> Category
+                    </x-nav-link>
+
+
+                    <x-nav-link :href="route('latest_jobs.index')" :active="request()->routeIs('latest_jobs.*')">
+                        <i class="fas fa-tachometer-alt mr-1"></i> Latest Job
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('results.index')" :active="request()->routeIs('results.*')">
+                        <i class="fas fa-tachometer-alt mr-1"></i> Results
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('admit_cards.index')" :active="request()->routeIs('admit_cards.*')">
+                        <i class="fas fa-tachometer-alt mr-1"></i> Admit Cards
+                    </x-nav-link>
+                    
                 </div>
             </div>
 
